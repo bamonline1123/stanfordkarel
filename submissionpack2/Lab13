@@ -14,33 +14,97 @@ function setStatus(text, ok) {
    status.classList.replace("no");
  }
 }
-
-
-//got "<p id=\"status\" class=\"banner\">Ready</p>"
-//expected "<p id=\"status\" class=\"banner ok\">Saved</p>"
 // ===== end problem 1 =====
 
 // ===== problem 2: moderate =====
-// Highlighter (10 pts)
+// Highlighter (10 pts) — passed in browser
 function highlight(selector, cls) {
-
+  let elements = document.querySelectorAll(selector);
+  elements.forEach(function(effect) {
+    effect.classList.add(cls);
+  });
+  return elements.length;
 }
 
 function clearHighlight(cls) {
-
+  let elements = document.querySelectorAll("." + cls);
+  elements.forEach(function(effect) {
+    effect.classList.remove(cls);
+  });
+  return elements.length;
 }
 // ===== end problem 2 =====
 
 // ===== problem 3: complex =====
 // Read and validate an order form (10 pts)
 function readOrder() {
-
+  let order = document.getElementById("order").elements;
+  let name = order.name.value.trim();
+  let size = order.size.value;
+  let crust = order.crust.value;
+  let delivery = order.delivery.checked;
+  let address = order.address.value.trim();
+  
+  let toppingsCheck = document.querySelectorAll("input[name=topping]:checked");
+  let toppings = [];
+  for (let i = 0; i < toppingsCheck.length; i++) {
+    toppings.push(toppingsCheck[i].value);
+  }
+  
+  let errors = [];
+  if (name === "") {
+    errors.push("name is required");
+  }
+  if (toppings.length === 0) {
+    errors.push("choose at least one topping");
+  }
+  if (delivery && address === "") {
+    errors.push("address is required for delivery");
+  }
+  
+  errorList = document.getElementById("errors");
+  errorList.innerHTML="";
+  for (let error of errors) {
+    let li = document.createElement("li");
+    li.texContent = error;
+    errorList.append(li);
+  }
+  
+  return {
+    name, size, crust, toppings, delivery, address, errors
+  };
 }
+
+console.log(readOrder());
 // ===== end problem 3 =====
 
 // ===== problem 4: challenge =====
 // Price table from data attributes (10 pts)
 function updateTotals(taxRate) {
-
+  let subtotal = 0;
+  
+  let rows = document.querySelectorAll("#cart tbody tr");
+  rows.foreach(row => {
+    let price = Number(row.dataset.price); 
+    let count = Number(row.dataset.qty);
+    
+    let cash = price * count;
+    subtotal += cash;
+    
+    let lines = row.querySelector("td.line");
+    lines.textContent = "$" + line.toFixed(2);
+    
+    if (line >= 10) {
+      row.classList.add("big");
+    } else {
+      row.classList.remove("big");
+    }
+  });
+  let tax = subtotal * taxRate;
+  let total = subtotal + tax;
+  
+  document.getElementById("subtotal").textContent = "4" + subtotal.toFixed(2);
+  
+  document.getElementById("total").textContent = "4" + total.toFixed(2);
 }
 // ===== end problem 4 =====
