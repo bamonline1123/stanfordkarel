@@ -239,15 +239,46 @@ function main(k) {
   k.turnLeft();
   recall(k);
   k.turnLeft();
-
+  let size = grid.length;
+  let length = row;
     while (k.frontIsClear()) {
-      for (let beeps = 0; beeps < grid[0]; beeps++) {
+      tile = size % length;
+      for (let beeps = 0; beeps < grid[tile - 1]; beeps++) {
       k.putBeeper();
     }
+    tile = tile + length;
     row--;
     walk(k);
     }
+    for (let test = 0; test < size; test++) {
+      k.putBeeper();
+    }
+    
+    turnAround(k);
+    k.move();
 }
+
+// Grid should be this
+// [3, 1, 0, 2]
+// [0, 2, 0, 0]
+// [1, 0, 3, 0]
+// [0, 2, 0, 1]
+
+//0 1 2 3
+//4 5 6 7
+//8 9 10 11
+//12 13 14 15
+
+// End result
+// [2, 0, 0, 1]
+// [0, 0, 3, 0]
+// [1, 2, 0, 2]
+// [3, 0, 1, 0]
+
+//3 7 11 15
+//2 6 10 14
+//1 5 9 13
+//0 4 8 12
 
 // Grid should be this
 // [3, 1, 0, 2]
