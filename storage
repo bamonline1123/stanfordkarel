@@ -1,0 +1,15 @@
+function main(k) {
+  let flowerAndPetals = [];
+  let flower = "";
+  let petal = 0;
+  if (k.cornerColorIs("")) {
+    walk(k);
+  } else {
+    flower = cornerColor(k);
+    flowerAndPetals.push(flower);
+  }
+  k.move();
+  k.paintCorner(flower);
+  k.move();
+  k.paintCorner(flowerAndPetals[0]);
+}
