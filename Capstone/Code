@@ -1,0 +1,55 @@
+function walk(k) {
+  if (k.frontIsClear()) {
+    k.move();
+  }
+}
+
+function turnAround(k) {
+  k.turnLeft();
+  k.turnLeft();
+}
+
+function turnRight(k) {
+  k.turnLeft();
+  k.turnLeft();
+  k.turnLeft();
+}
+
+function faceEast(k) {
+  while (k.notFacingEast()) {
+    k.turnLeft();
+  }
+}
+
+function cornerColor(k) {
+  let colors = ["Red", "Black", "Cyan", "Dark Gray", "Gray",  "Light Gray", "Magenta", "Orange", "Pink", "White", "Blue", "Yellow"];
+  
+  let check = 0;
+  while (check < 12) {
+    if (k.cornerColorIs(colors[check])) {
+      return colors[check];
+    } else {
+      check++
+    }  
+  }
+  k.move();
+}
+
+function patrol(k) {
+  while (k.cornerColorIs("") && k.frontIsClear()) {
+    walk(k)
+  } else {
+    //it needs to check for a flower stem, if no stem then it needs to end and start the finale
+  }
+}
+
+function main(k) {
+  let flowerAndPetals = [];
+  let flower = "";
+  let petal = 0;
+  
+  patrol(k);
+  
+}
+
+//flowerAndPetals.push(flower);
