@@ -1,0 +1,42 @@
+// https://akennis.github.io/csc227-intro-javascript/labs/lab.html?id=lab-18
+// lab: lab-18
+// title: Ajax
+// Copied from the lab page. Keep these header lines and the ===== markers.
+
+// ===== problem 1: simple =====
+// Who owns this to-do? (10 pts) — passed in browser
+function getUserId(todoId, callback) {
+  fetch(`https://jsonplaceholder.typicode.com/todos/${todoId}`).then(response => {
+    if (response.status >= 400) {
+      callback(null);
+      return null;
+    }
+    return response.json();
+  })
+  .then(data => {
+    if (data !== null) {
+      callback(data.userId);
+    }
+  });
+}
+// ===== end problem 1 =====
+
+// ===== problem 2: moderate =====
+// Several requests, results in order (10 pts) — passed in browser
+function getTitles(ids, callback) {
+  Promise.all(
+  ids.map(id =>fetch(`https://jsonplaceholder.typicode.com/todos/${id}`)
+    .then(response => response.json())
+    .then(data => data.title)))
+    .then(titles => {
+    callback(titles);
+  });
+}
+// ===== end problem 2 =====
+
+// ===== problem 3: complex =====
+// The weather page, complete (10 pts)
+document.getElementById("getWeatherBtn").addEventListener("click", () => {
+
+});
+// ===== end problem 3 =====
