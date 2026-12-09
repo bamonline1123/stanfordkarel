@@ -1,0 +1,135 @@
+// exam: practice-exam-dom-fetch
+// title: Practice Exam · DOM, Events & Fetch
+// copied: 12/7/2026, 7:14:00 PM
+// Copied from the exam page. Keep these header lines and the ===== markers.
+
+// ===== problem 1: q1 =====
+// Update the rules page (15 pts) — passed in browser
+function updatePage() {
+  document.getElementById('title').textContent = 'Exam Rules';
+  document.getElementById('title').style.color = 'darkblue';
+  document.querySelectorAll('.note').forEach(e => e.classList.add('important'));
+  document.getElementById('summary').textContent = `There are ${document.querySelectorAll('.note').length} rules.`;
+}
+
+updatePage();
+// ===== end problem 1 =====
+
+// ===== problem 2: q2 =====
+// Build a list from data (20 pts) — passed in browser
+function renderList(items) {
+  let frag = '';
+  let totQty = 0;
+  let p = document.createElement('p');
+  for (let i = 0; i < items.length; i++) {
+    let item = items[i];
+    let clazz = '';
+    if (item.qty == 0) {
+      clazz = 'class="out"';
+    }
+    p.textContent = item.name;
+    frag += `<li ${clazz}>${p.innerHTML} (${item.qty})</li>`;
+    totQty += item.qty;
+  }
+  document.getElementById('list').innerHTML = frag;
+  document.getElementById('total').textContent = `Total items: ${totQty}`;
+}
+
+renderList([
+  { name: "Apples", qty: 3 },
+  { name: "Bread", qty: 1 },
+  { name: "Milk", qty: 0 },
+]);
+// ===== end problem 2 =====
+
+// ===== problem 3: q3 =====
+// A counter with limits (20 pts) — passed in browser
+const countEl = document.getElementById("count");
+const msg = document.getElementById("msg");
+let count = 0;
+function clickHandlerPlus(e) {
+  let wrn = '';
+    if (count === 10) {
+      wrn = "That's the maximum.";
+    } else {
+      count += 1;
+    }
+    countEl.textContent = count;
+    countEl.classList.toggle('max', count === 10);
+    msg.textContent = wrn;
+}
+function clickHandlerMinus(e) {
+  let wrn = '';
+    if (count === 0) {
+      wrn = "Can't go below zero.";
+    } else {
+      count -= 1;
+    }
+    countEl.textContent = count;
+    countEl.classList.toggle('max', count === 10);
+    msg.textContent = wrn;
+}
+
+document.getElementById('minus').addEventListener('click', clickHandlerMinus);
+document.getElementById('plus').addEventListener('click', clickHandlerM);
+document.getElementById('reset').addEventListener('click', e => {
+  count = 0;
+  countEl.textContent = count;
+  countEl.classList.remove('max');
+  msg.textContent = '';
+});
+// ===== end problem 3 =====
+
+// ===== problem 4: q4 =====
+// To-do form (20 pts) — passed in browser
+const form = document.getElementById("todo-form");
+const input = document.getElementById("item");
+const chars = document.getElementById("chars");
+const error = document.getElementById("error");
+const todos = document.getElementById("todos");
+input.addEventListener('input', e => {
+  chars.textContent = `${input.value.length} / 40`;
+});
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let t =  input.value.trim();
+  if (t.length === 0) {
+    error.textContent = 'Please type a task.';
+    return;
+  }
+  let tLi = document.createElement('li');
+  tLi.textContent = t;
+  tLi.addEventListener('click', ee => {
+    ee.target.classList.toggle('done');
+  });
+  todos.append(tLi);
+  input.value = '';
+  chars.textContent = '0 / 40';
+  error.textContent = '';
+});
+// ===== end problem 4 =====
+
+// ===== problem 5: q5 =====
+// Fetch a Pokémon (25 pts) — passed in browser
+async function getPokemon(name) {
+  let resp = await fetch(`https://pokeapi.co/api/v2/pokemon/${name.trim().toLowerCase()}`);
+  if (!resp.ok) { 
+    return null;
+  }
+  let p = await resp.json();
+  let types = [];
+  for (let i = 0; i < p.types.length; i++) {
+    types.push(p.types[i].type.name);
+  }
+  return {
+    name: p.name,
+    id: p.id,
+    height: p.height,
+    weight: p.weight,
+    types: types
+  };
+}
+
+// Try it out — the tests call getPokemon themselves.
+getPokemon("pikachu").then(p => console.log(p));
+// ===== end problem 5 =====
