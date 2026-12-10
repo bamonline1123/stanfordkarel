@@ -1,3 +1,5 @@
+// Generic Functions
+
 function walk(k) {
   if (k.frontIsClear()) {
     k.move();
@@ -21,6 +23,20 @@ function faceEast(k) {
   }
 }
 
+function faceNorth(k) {
+  while (k.notFacingNorth()) {
+    k.turnLeft();
+  }
+}
+
+function patrol(k) {
+  while (k.cornerColorIs("") && k.frontIsClear()) {
+    walk(k)
+  } 
+}
+
+// Special Functions
+
 function cornerColor(k) {
   let colors = ["Red", "Black", "Cyan", "Dark Gray", "Gray",  "Light Gray", "Magenta", "Orange", "Pink", "White", "Blue", "Yellow"];
   
@@ -29,18 +45,36 @@ function cornerColor(k) {
     if (k.cornerColorIs(colors[check])) {
       return colors[check];
     } else {
-      check++
+      check++;
     }  
   }
-  k.move();
 }
 
-function patrol(k) {
-  while (k.cornerColorIs("") && k.frontIsClear()) {
-    walk(k)
-  } else {
-    //it needs to check for a flower stem, if no stem then it needs to end and start the finale
+
+
+function scanFlower(k) {
+  let color = "";
+  faceNorth(k);
+  while (k.cornerColorIs("Green")) {
+    walk(k);
   }
+  turnAround(k);
+  k.move();
+  k.move();
+  k.turnLeft();
+  k.move();
+  for (let i = 0; i < 3; i++) {
+    cornerColor(k);
+    k.turnLeft();
+    k.move();
+    cornerColor(k);
+    k.move();
+    cornerColor(k);
+  }
+  k.turnLeft();
+  k.move();
+  k.move();
+  return color;
 }
 
 function main(k) {
@@ -49,7 +83,13 @@ function main(k) {
   let petal = 0;
   
   patrol(k);
-  
+  flower = scanFlower(k);
+  if (flower === "") { //not working
+    k.putBeeper;
+  } else { //else is debug
+    k.putBeeper;
+    k.move();
+  }
 }
 
 //flowerAndPetals.push(flower);
