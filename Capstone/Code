@@ -6,6 +6,13 @@ function walk(k) {
   }
 }
 
+function run(k) {
+  while (k.frontIsClear()) {
+    walk(k);
+  }
+}
+
+
 function turnAround(k) {
   k.turnLeft();
   k.turnLeft();
@@ -29,6 +36,12 @@ function faceNorth(k) {
   }
 }
 
+function faceSouth(k) {
+  while (k.notFacingSouth()) {
+    k.turnLeft();
+  }
+}
+
 function patrol(k) {
   while (k.cornerColorIs("") && k.frontIsClear()) {
     walk(k)
@@ -48,6 +61,7 @@ function cornerColor(k) {
       check++;
     }  
   }
+  return "";
 }
 
 
@@ -64,12 +78,18 @@ function scanFlower(k) {
   k.turnLeft();
   k.move();
   for (let i = 0; i < 3; i++) {
-    cornerColor(k);
+    if (color === "") {
+      color = cornerColor(k);
+    } 
     k.turnLeft();
     k.move();
-    cornerColor(k);
+    if (color === "") {
+      color = cornerColor(k);
+    }
     k.move();
-    cornerColor(k);
+    if (color === "") {
+      color = cornerColor(k);
+    }
   }
   k.turnLeft();
   k.move();
@@ -77,18 +97,67 @@ function scanFlower(k) {
   return color;
 }
 
+function countFlower(k) {
+  let count = 0;
+  k.turnLeft();
+    for (let i = 0; i < 3; i++) {
+    if (k.cornerColorIs("")) {
+    } else {
+      count++;
+    }
+    
+    k.move();
+    if (k.cornerColorIs("")) {
+    } else {
+      count++;
+    }
+    k.move();
+    k.turnLeft();
+  }
+  if (k.cornerColorIs("")) {
+  } else {
+    count++;
+  }
+  k.move();
+  return count;
+}
+
 function main(k) {
   let flowerAndPetals = [];
   let flower = "";
   let petal = 0;
-  
-  patrol(k);
-  flower = scanFlower(k);
-  if (flower === "") { //not working
-    k.putBeeper;
-  } else { //else is debug
-    k.putBeeper;
+  while (k.frontIsClear()) {
+    patrol(k);
+    flower = scanFlower(k);
+    if (flower !== "") {
+    flowerAndPetals.push(flower);
+    petal = countFlower(k);
+    flowerAndPetals.push(petal);
+    k.turnLeft();
     k.move();
+    faceSouth(k);
+    run(k);
+    faceEast(k);
+    walk(k);
+    flower = "";
+    petal = 0;
+    } else {
+      while (k.frontIsClear()) {
+        walk(k);
+      }
+    }
+  }
+  let dataPoint = flowerAndPetals.length;
+  let dataCurrent = 0;
+  faceNorth(k);
+  while (dataCurrent < dataPoint) {
+    k.paintCorner(flowerAndPetals[dataCurrent]);
+    dataCurrent++;
+    for (let beeps = 0; beeps < flowerAndPetals[dataCurrent]; beeps++) {
+      k.putBeeper();
+    }
+    dataCurrent++;
+    walk(k);
   }
 }
 
