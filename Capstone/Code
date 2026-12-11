@@ -18,12 +18,6 @@ function turnAround(k) {
   k.turnLeft();
 }
 
-function turnRight(k) {
-  k.turnLeft();
-  k.turnLeft();
-  k.turnLeft();
-}
-
 function faceEast(k) {
   while (k.notFacingEast()) {
     k.turnLeft();
@@ -73,10 +67,10 @@ function scanFlower(k) {
     walk(k);
   }
   turnAround(k);
-  k.move();
-  k.move();
+  walk(k);
+  walk(k);
   k.turnLeft();
-  k.move();
+  walk(k);
   for (let i = 0; i < 3; i++) {
     if (color === "") {
       color = cornerColor(k);
@@ -134,7 +128,7 @@ function main(k) {
     petal = countFlower(k);
     flowerAndPetals.push(petal);
     k.turnLeft();
-    k.move();
+    walk(k);
     faceSouth(k);
     run(k);
     faceEast(k);
@@ -160,5 +154,3 @@ function main(k) {
     walk(k);
   }
 }
-
-//flowerAndPetals.push(flower);
