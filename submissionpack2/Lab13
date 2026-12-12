@@ -36,75 +36,110 @@ function clearHighlight(cls) {
 // ===== end problem 2 =====
 
 // ===== problem 3: complex =====
-// Read and validate an order form (10 pts)
+// Read and validate an order form (10 pts) — passed in browser
 function readOrder() {
-  let order = document.getElementById("order").elements;
-  let name = order.name.value.trim();
-  let size = order.size.value;
-  let crust = order.crust.value;
-  let delivery = order.delivery.checked;
-  let address = order.address.value.trim();
-  
-  let toppingsCheck = document.querySelectorAll("input[name=topping]:checked");
-  let toppings = [];
-  for (let i = 0; i < toppingsCheck.length; i++) {
-    toppings.push(toppingsCheck[i].value);
-  }
-  
-  let errors = [];
-  if (name === "") {
-    errors.push("name is required");
-  }
-  if (toppings.length === 0) {
-    errors.push("choose at least one topping");
-  }
-  if (delivery && address === "") {
-    errors.push("address is required for delivery");
-  }
-  
-  errorList = document.getElementById("errors");
-  errorList.innerHTML="";
-  for (let error of errors) {
-    let li = document.createElement("li");
-    li.texContent = error;
-    errorList.append(li);
-  }
-  
-  return {
-    name, size, crust, toppings, delivery, address, errors
-  };
-}
+    const form = document.getElementById("order");
 
-console.log(readOrder());
+    // Get the form values
+    const name = form.elements.name.value.trim();
+    const size = form.elements.size.value;
+    const crust = form.querySelector('input[name="crust"]:checked')?.value || "";
+
+    // Get all checked toppings
+    const toppings = Array.from(
+        form.querySelectorAll('input[name="topping"]:checked')
+    ).map(input => input.value);
+
+    // Get delivery and address
+    const delivery = form.elements.delivery.checked;
+    const address = form.elements.address.value.trim();
+
+    // Create errors array
+    const errors = [];
+
+    if (name === "") {
+        errors.push("name is required");
+    }
+
+    if (toppings.length === 0) {
+        errors.push("choose at least one topping");
+    }
+
+    if (delivery && address === "") {
+        errors.push("address is required for delivery");
+    }
+
+    // Display errors
+    const errorList = document.getElementById("errors");
+    errorList.innerHTML = "";
+
+    errors.forEach(error => {
+        const li = document.createElement("li");
+        li.textContent = error;
+        errorList.append(li);
+    });
+
+    // Return the order information
+    return {
+        name,
+        size,
+        crust,
+        toppings,
+        delivery,
+        address,
+        errors
+    };
+}
 // ===== end problem 3 =====
 
 // ===== problem 4: challenge =====
-// Price table from data attributes (10 pts)
+// Price table from data attributes (10 pts) — passed in browser
 function updateTotals(taxRate) {
-  let subtotal = 0;
-  
-  let rows = document.querySelectorAll("#cart tbody tr");
-  rows.foreach(row => {
-    let price = Number(row.dataset.price); 
-    let count = Number(row.dataset.qty);
-    
-    let cash = price * count;
-    subtotal += cash;
-    
-    let lines = row.querySelector("td.line");
-    lines.textContent = "$" + line.toFixed(2);
-    
-    if (line >= 10) {
-      row.classList.add("big");
-    } else {
-      row.classList.remove("big");
-    }
-  });
-  let tax = subtotal * taxRate;
-  let total = subtotal + tax;
-  
-  document.getElementById("subtotal").textContent = "4" + subtotal.toFixed(2);
-  
-  document.getElementById("total").textContent = "4" + total.toFixed(2);
+    const rows = document.querySelectorAll("#cart tbody tr");
+
+    let subtotal = 0;
+
+    rows.forEach(row => {
+        // Get price and quantity from data attributes
+        const price = Number(row.dataset.price);
+        const qty = Number(row.dataset.qty);
+
+        // Calculate line total
+        const lineTotal = price * qty;
+
+        // Add to subtotal
+        subtotal += lineTotal;
+
+        // Display line total as $0.00
+        row.querySelector("td.line").textContent =
+            "$" + lineTotal.toFixed(2);
+
+        // Store line total in data-line
+        row.dataset.line = lineTotal.toFixed(2);
+
+        // Add or remove the big class
+        if (lineTotal >= 10) {
+            row.classList.add("big");
+        } else {
+            row.classList.remove("big");
+        }
+    });
+
+    // Calculate tax and total
+    const tax = subtotal * taxRate;
+    const total = subtotal + tax;
+
+    // Display subtotal, tax, and total
+    document.getElementById("subtotal").textContent =
+        "$" + subtotal.toFixed(2);
+
+    document.getElementById("tax").textContent =
+        "$" + tax.toFixed(2);
+
+    document.getElementById("total").textContent =
+        "$" + total.toFixed(2);
+
+    // Return total rounded to cents
+    return Math.round(total * 100) / 100;
 }
 // ===== end problem 4 =====
